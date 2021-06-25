@@ -27,6 +27,7 @@
 #include "pxr/usd/sdf/primSpec.h"
 
 #include "pxr/usd/usd/pyConversions.h"
+#include "pxr/base/tf/pyAnnotatedBoolResult.h"
 #include "pxr/base/tf/pyContainerConversions.h"
 #include "pxr/base/tf/pyResultConversions.h"
 #include "pxr/base/tf/pyUtils.h"
@@ -65,11 +66,29 @@ _Repr(const UsdPhysicsCollisionAPI &self)
         primRepr.c_str());
 }
 
+struct UsdPhysicsCollisionAPI_CanApplyResult : 
+    public TfPyAnnotatedBoolResult<std::string>
+{
+    UsdPhysicsCollisionAPI_CanApplyResult(bool val, std::string const &msg) :
+        TfPyAnnotatedBoolResult<std::string>(val, msg) {}
+};
+
+static UsdPhysicsCollisionAPI_CanApplyResult
+_WrapCanApply(const UsdPrim& prim)
+{
+    std::string whyNot;
+    bool result = UsdPhysicsCollisionAPI::CanApply(prim, &whyNot);
+    return UsdPhysicsCollisionAPI_CanApplyResult(result, whyNot);
+}
+
 } // anonymous namespace
 
 void wrapUsdPhysicsCollisionAPI()
 {
     typedef UsdPhysicsCollisionAPI This;
+
+    UsdPhysicsCollisionAPI_CanApplyResult::Wrap<UsdPhysicsCollisionAPI_CanApplyResult>(
+        "_CanApplyResult", "whyNot");
 
     class_<This, bases<UsdAPISchemaBase> >
         cls("CollisionAPI");
@@ -81,6 +100,9 @@ void wrapUsdPhysicsCollisionAPI()
 
         .def("Get", &This::Get, (arg("stage"), arg("path")))
         .staticmethod("Get")
+
+        .def("CanApply", &_WrapCanApply, (arg("prim")))
+        .staticmethod("CanApply")
 
         .def("Apply", &This::Apply, (arg("prim")))
         .staticmethod("Apply")

@@ -75,8 +75,9 @@ UsdPhysicsRevoluteJoint::Define(
 }
 
 /* virtual */
-UsdSchemaType UsdPhysicsRevoluteJoint::_GetSchemaType() const {
-    return UsdPhysicsRevoluteJoint::schemaType;
+UsdSchemaKind UsdPhysicsRevoluteJoint::_GetSchemaKind() const
+{
+    return UsdPhysicsRevoluteJoint::schemaKind;
 }
 
 /* static */

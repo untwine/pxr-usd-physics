@@ -62,8 +62,17 @@ UsdPhysicsMeshCollisionAPI::Get(const UsdStagePtr &stage, const SdfPath &path)
 
 
 /* virtual */
-UsdSchemaType UsdPhysicsMeshCollisionAPI::_GetSchemaType() const {
-    return UsdPhysicsMeshCollisionAPI::schemaType;
+UsdSchemaKind UsdPhysicsMeshCollisionAPI::_GetSchemaKind() const
+{
+    return UsdPhysicsMeshCollisionAPI::schemaKind;
+}
+
+/* static */
+bool
+UsdPhysicsMeshCollisionAPI::CanApply(
+    const UsdPrim &prim, std::string *whyNot)
+{
+    return prim.CanApplyAPI<UsdPhysicsMeshCollisionAPI>(whyNot);
 }
 
 /* static */

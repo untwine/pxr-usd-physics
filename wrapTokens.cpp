@@ -74,6 +74,7 @@ void wrapUsdPhysicsTokens()
     _AddToken(cls, "distance", UsdPhysicsTokens->distance);
     _AddToken(cls, "drive", UsdPhysicsTokens->drive);
     _AddToken(cls, "force", UsdPhysicsTokens->force);
+    _AddToken(cls, "kilogramsPerUnit", UsdPhysicsTokens->kilogramsPerUnit);
     _AddToken(cls, "limit", UsdPhysicsTokens->limit);
     _AddToken(cls, "linear", UsdPhysicsTokens->linear);
     _AddToken(cls, "meshSimplification", UsdPhysicsTokens->meshSimplification);

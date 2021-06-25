@@ -1,14 +1,14 @@
 #usda 1.0
 (
 	subLayers = [
-    @usdGeom/schema.usda@
+        @usdGeom/schema.usda@
 	]
 )
 
 over "GLOBAL" (
 	customData = {
 	string libraryName = "usdPhysics"
-	string libraryPath = "usdPhysics"
+	string libraryPath = "pxr/usd/usdPhysics"
     dictionary libraryTokens = {
         dictionary colliders = {
             string doc = """
@@ -16,6 +16,10 @@ over "GLOBAL" (
             with UsdCollectionAPI to represent colliders
             of a CollisionGroup prim.
             """
+            }
+        dictionary kilogramsPerUnit = {
+            string doc = """Stage-level metadata that encodes a scene's
+            linear unit of measure as kilograms per encoded unit."""
             }
         dictionary transX = {
             string doc = """
@@ -83,8 +87,7 @@ class PhysicsScene "PhysicsScene"
     customData = {
         string className = "Scene"
     }
-
-    doc = """Prim to define general physics simulation properties."""
+    doc = """General physics simulation properties, required for simulation."""
 
     inherits = </Typed>
 )
@@ -107,18 +110,15 @@ class PhysicsScene "PhysicsScene"
         doc = """Gravity acceleration magnitude in simulation world space. 
         A negative value is a request to use a value equivalent to earth 
         gravity regardless of the metersPerUnit scaling used by this scene. 
-        Units: distance/time/time."""
+        Units: distance/second/second."""
     )
-
 }
-
 
 class "PhysicsRigidBodyAPI"
 (
     customData = {
         string className = "RigidBodyAPI"
     }
-
     doc = """Applies physics body attributes to any UsdGeomXformable prim and
     marks that prim to be driven by a simulation. If a simulation is running
     it will update this prim's pose. All prims in the hierarchy below this 
@@ -132,7 +132,6 @@ class "PhysicsRigidBodyAPI"
         customData = {
             string apiName = "rigidBodyEnabled"
         }
-
         displayName = "Rigid Body Enabled"
         doc = """Determines if this PhysicsRigidBodyAPI is enabled."""
     )
@@ -141,21 +140,20 @@ class "PhysicsRigidBodyAPI"
         customData = {
             string apiName = "kinematicEnabled"
         }
-
         displayName = "Kinematic Enabled"
         doc = """Determines whether the body is kinematic or not. A kinematic 
         body is a body that is moved through animated poses or through 
-        user defined poses. The simulation still derives velocities for the
-        kinematic body based on the external motion."""
+        user defined poses. The simulation derives velocities for the
+        kinematic body based on the external motion. When a continuous motion
+        is not desired, this kinematic flag should be set to false."""
     )
 
     rel physics:simulationOwner (
         customData = {
             string apiName = "simulationOwner"
         }
-
         displayName = "Simulation Owner"
-        doc = """Single PhysicsScene that will simulate this body.  By 
+        doc = """Single PhysicsScene that will simulate this body. By 
         default this is the first PhysicsScene found in the stage using 
         UsdStage::Traverse()."""
 
@@ -165,7 +163,6 @@ class "PhysicsRigidBodyAPI"
         customData = {
             string apiName = "startsAsleep"
         }
-
         displayName = "Starts as Asleep"
         doc = "Determines if the body is asleep when the simulation starts."
     )
@@ -176,7 +173,7 @@ class "PhysicsRigidBodyAPI"
         }
         displayName = "Linear Velocity"
         doc = """Linear velocity in the same space as the node's xform. 
-        Units: distance/time."""
+        Units: distance/second."""
     )
 
     vector3f physics:angularVelocity = (0.0, 0.0, 0.0) (
@@ -185,7 +182,7 @@ class "PhysicsRigidBodyAPI"
         }
         displayName = "Angular Velocity"
         doc = """Angular velocity in the same space as the node's xform. 
-        Units: degrees/time."""
+        Units: degrees/second."""
     )    
 }
 
@@ -206,7 +203,6 @@ class "PhysicsMassAPI"
         customData = {
             string apiName = "mass"
         }
-
         displayName = "Mass"
         doc = """If non-zero, directly specifies the mass of the object.
         Note that any child prim can also have a mass when they apply massAPI.
@@ -223,7 +219,6 @@ class "PhysicsMassAPI"
         customData = {
             string apiName = "density"
         }
-
         displayName = "Density"
         doc = """If non-zero, specifies the density of the object.
         In the context of rigid body physics, density indirectly results in 
@@ -234,7 +229,7 @@ class "PhysicsMassAPI"
         specified for the same object, mass has precedence over density. 
         Unlike mass, child's prim's density overrides parent prim's density 
         as it is accumulative. Note that density of a collisionAPI can be also
-        alternatively set through a pPhysicsMaterialAPI rel. The material density
+        alternatively set through a PhysicsMaterialAPI. The material density
         has the weakest precedence in density definition. Note if density is
         0.0 it is ignored. Units: mass/distance/distance/distance."""
     )
@@ -243,7 +238,6 @@ class "PhysicsMassAPI"
         customData = {
             string apiName = "centerOfMass"
         }
-
         displayName = "Center of Mass"
         doc = """Center of mass in the prim's local space. Units: distance."""
     )
@@ -252,7 +246,6 @@ class "PhysicsMassAPI"
         customData = {
             string apiName = "diagonalInertia"
         }
-
         displayName = "Diagonal Inertia"
         doc = """If non-zero, specifies diagonalized inertia tensor along the 
         principal axes. Note if diagonalInertial is (0.0, 0.0, 0.0) it is 
@@ -263,26 +256,22 @@ class "PhysicsMassAPI"
         customData = {
             string apiName = "principalAxes"
         }
-
         displayName = "Principal Axes"
         doc = """Orientation of the inertia tensor's principal axes in the 
         prim's local space."""
     )
 }
 
-
 class "PhysicsCollisionAPI"
 (
     customData = {
         string className = "CollisionAPI"
     }
-
     doc = """Applies collision attributes to a UsdGeomXformable prim. If a 
-    simulation is running this geometry is colliding with other geometries that 
-    do have CollisionAPI applied. If a prim in the parent hierarchy does have 
-    the RigidBodyAPI applied, this collision is a part of that body. If there is 
-    no body in the parent hierarchy, this collision is considered to be a static
-    collision."""
+    simulation is running, this geometry will collide with other geometries that 
+    have PhysicsCollisionAPI applied. If a prim in the parent hierarchy has the
+    RigidBodyAPI applied, this collider is a part of that body. If there is 
+    no body in the parent hierarchy, this collider is considered to be static."""
 
     inherits = </APISchemaBase>
 )
@@ -291,7 +280,6 @@ class "PhysicsCollisionAPI"
         customData = {
             string apiName = "collisionEnabled"
         }
-
         displayName = "Collision Enabled"
         doc = """Determines if the PhysicsCollisionAPI is enabled."""
     )
@@ -300,7 +288,6 @@ class "PhysicsCollisionAPI"
         customData = {
             string apiName = "simulationOwner"
         }
-
         displayName = "Simulation Owner"
         doc = """Single PhysicsScene that will simulate this collider. 
         By default this object belongs to the first PhysicsScene.
@@ -314,9 +301,9 @@ class "PhysicsMeshCollisionAPI"
     customData = {
         string className = "MeshCollisionAPI"
     }
-
 	doc = """Attributes to control how a Mesh is made into a collider.
-        Can be applied to a USDGeomMesh."""
+       Can be applied to only a USDGeomMesh in addition to its
+       PhysicsCollisionAPI."""
 
    inherits = </APISchemaBase>
 )
@@ -326,7 +313,7 @@ class "PhysicsMeshCollisionAPI"
             string apiName = "approximation"
         }
 	allowedTokens = ["none","convexDecomposition","convexHull",
-		"boundingSphere","boundingCube","meshSimplification"]        
+		"boundingSphere","boundingCube","meshSimplification"]
 	
     displayName = "Approximation"
 	doc = """Determines the mesh's collision approximation:
@@ -350,10 +337,9 @@ class "PhysicsMaterialAPI"
     customData = {
         string className = "MaterialAPI"
     }
-    
-    doc = """ Defines simulation material properties. All collisions that 
-    have a material binding with purpose physics to this material 
-    will have their collision response defined through this material."""
+    doc = """ Adds simulation material properties to a Material. All collisions 
+    that have a relationship to this material will have their collision response 
+    defined through this material."""
 
     inherits = </APISchemaBase>
 )
@@ -362,7 +348,6 @@ class "PhysicsMaterialAPI"
         customData = {
             string apiName = "dynamicFriction"
         }
-
         displayName = "Dynamic Friction"
         doc = """Dynamic friction coefficient. Unitless."""
     )
@@ -371,7 +356,6 @@ class "PhysicsMaterialAPI"
         customData = {
             string apiName = "staticFriction"
         }
-
         displayName = "Static Friction"
         doc = """Static friction coefficient. Unitless."""
     )
@@ -380,7 +364,6 @@ class "PhysicsMaterialAPI"
         customData = {
             string apiName = "restitution"
         }
-
         displayName = "Restitution"
         doc = """Restitution coefficient. Unitless."""
     )
@@ -389,7 +372,6 @@ class "PhysicsMaterialAPI"
         customData = {
             string apiName = "density"
         }
-
         displayName = "Density"
         doc = """If non-zero, defines the density of the material. This can be
         used for body mass computation, see PhysicsMassAPI.
@@ -410,9 +392,8 @@ class PhysicsCollisionGroup "PhysicsCollisionGroup"
     they will collide with each other unless this PhysicsCollisionGroup pair 
     is filtered. See filteredGroups attribute.
     
-    The user should apply a CollectionAPI:colliders to an instance of this
-    class which maintains a list of PhysicsCollisionAPI rel-s that defines the
-    members of this Collisiongroup.
+    A CollectionAPI:colliders maintains a list of PhysicsCollisionAPI rel-s that 
+    defines the members of this Collisiongroup.
     """
 
     inherits = </Typed>
@@ -435,7 +416,6 @@ class "PhysicsFilteredPairsAPI"
     customData = {
         string className = "FilteredPairsAPI"
     }
-
     doc = """API to describe fine-grained filtering. If a collision between
     two objects occurs, this pair might be filtered if the pair is defined
     through this API. This API can be applied either to a body or collision
@@ -450,7 +430,6 @@ class "PhysicsFilteredPairsAPI"
         customData = {
             string apiName = "filteredPairs"
         }
-
         displayName = "Filtered Pairs"
         doc = """Relationship to objects that should be filtered."""
     )
@@ -462,7 +441,6 @@ class PhysicsJoint "PhysicsJoint"
     customData = {
         string className = "Joint"
     }
-
     doc = """A joint constrains the movement of rigid bodies. Joint can be 
     created between two rigid bodies or between one rigid body and world.
     By default joint primitive defines a D6 joint where all degrees of 
@@ -477,7 +455,6 @@ class PhysicsJoint "PhysicsJoint"
         customData = {
             string apiName = "body0"
         }
-
         displayName = "Body 0"
         doc = """Relationship to any UsdGeomXformable."""
     )
@@ -486,7 +463,6 @@ class PhysicsJoint "PhysicsJoint"
         customData = {
             string apiName = "body1"
         }
-
         displayName = "Body 1"
         doc = """Relationship to any UsdGeomXformable."""
     )
@@ -495,7 +471,6 @@ class PhysicsJoint "PhysicsJoint"
         customData = {
             string apiName = "localPos0"
         }
-
         displayName = "Local Position 0"
         doc = """Relative position of the joint frame to body0's frame."""
     )
@@ -504,7 +479,6 @@ class PhysicsJoint "PhysicsJoint"
         customData = {
             string apiName = "localRot0"
         }
-
         displayName = "Local Rotation 0"
         doc = """Relative orientation of the joint frame to body0's frame."""
     )
@@ -513,7 +487,6 @@ class PhysicsJoint "PhysicsJoint"
         customData = {
             string apiName = "localPos1"
         }
-
         displayName = "Local Position 1"
         doc = """Relative position of the joint frame to body1's frame."""
     )
@@ -522,7 +495,6 @@ class PhysicsJoint "PhysicsJoint"
         customData = {
             string apiName = "localRot1"
         }
-
         displayName = "Local Rotation 1"
         doc = """Relative orientation of the joint frame to body1's frame."""
     )
@@ -531,7 +503,6 @@ class PhysicsJoint "PhysicsJoint"
         customData = {
             string apiName = "jointEnabled"
         }
-
         displayName = "Joint Enabled"
         doc = """Determines if the joint is enabled."""
     )
@@ -540,7 +511,6 @@ class PhysicsJoint "PhysicsJoint"
         customData = {
             string apiName = "collisionEnabled"
         }
-
         displayName = "Collision Enabled"
         doc = """Determines if the jointed subtrees should collide or not."""
     )
@@ -549,7 +519,6 @@ class PhysicsJoint "PhysicsJoint"
         customData = {
             string apiName = "excludeFromArticulation"
         }
-
         displayName = "Exclude From Articulation"
         doc = """Determines if the joint can be included in an Articulation."""
     )
@@ -558,22 +527,20 @@ class PhysicsJoint "PhysicsJoint"
         customData = {
             string apiName = "breakForce"
         }
-
         displayName = "Break Force"
         doc = """Joint break force. If set, joint is to break when this force
-        limit is reached. (Used for linear dofs.) 
-        Units: mass * distance / time / time"""
+        limit is reached. (Used for linear DOFs.) 
+        Units: mass * distance / second / second"""
     )
 
     float physics:breakTorque = inf (
         customData = {
             string apiName = "breakTorque"
         }
-
         displayName = "Break Torque"
         doc = """Joint break torque. If set, joint is to break when this torque
-        limit is reached. (Used for angular dofs.) 
-        Units: mass * distance * distance / time / time"""
+        limit is reached. (Used for angular DOFs.) 
+        Units: mass * distance * distance / second / second"""
     )
 
 }
@@ -583,7 +550,6 @@ class PhysicsRevoluteJoint "PhysicsRevoluteJoint"
     customData = {
         string className = "RevoluteJoint"
     }
-
     doc = """Predefined revolute joint type (rotation along revolute joint
     axis is permitted.)"""
 
@@ -595,7 +561,6 @@ class PhysicsRevoluteJoint "PhysicsRevoluteJoint"
             string apiName = "axis"
         }
         allowedTokens = ["X", "Y", "Z"]
-
         displayName = "Axis"
         doc = """Joint axis."""
     )  
@@ -604,9 +569,8 @@ class PhysicsRevoluteJoint "PhysicsRevoluteJoint"
         customData = {
             string apiName = "lowerLimit"
         }
-
         displayName = "Lower Limit"
-        doc = """Lower limit.  Units: degrees. -inf means not limited in 
+        doc = """Lower limit. Units: degrees. -inf means not limited in 
         negative direction."""
     )
 
@@ -614,9 +578,8 @@ class PhysicsRevoluteJoint "PhysicsRevoluteJoint"
         customData = {
             string apiName = "upperLimit"
         }
-
         displayName = "Upper Limit"
-        doc = """Upper limit.  Units: degrees. inf means not limited in 
+        doc = """Upper limit. Units: degrees. inf means not limited in 
         positive direction."""
     )
 }
@@ -626,7 +589,6 @@ class PhysicsPrismaticJoint "PhysicsPrismaticJoint"
     customData = {
         string className = "PrismaticJoint"
     }
-    
     doc = """Predefined prismatic joint type (translation along prismatic 
     joint axis is permitted.)"""
 
@@ -635,7 +597,7 @@ class PhysicsPrismaticJoint "PhysicsPrismaticJoint"
 {
     uniform token physics:axis = "X" (
         customData = {
-            string apiName = "axis"            
+            string apiName = "axis"
         }
         displayName = "Axis"
         allowedTokens = ["X", "Y", "Z"]
@@ -644,7 +606,7 @@ class PhysicsPrismaticJoint "PhysicsPrismaticJoint"
 
     float physics:lowerLimit = -inf (
         customData = {
-            string apiName = "lowerLimit"            
+            string apiName = "lowerLimit"
         }
         displayName = "Lower Limit"
         doc = """Lower limit. Units: distance. -inf means not limited in 
@@ -655,7 +617,6 @@ class PhysicsPrismaticJoint "PhysicsPrismaticJoint"
         customData = {
             string apiName = "upperLimit"
         }
-
         displayName = "Upper Limit"
         doc = """Upper limit. Units: distance. inf means not limited in 
         positive direction."""
@@ -667,9 +628,8 @@ class PhysicsSphericalJoint "PhysicsSphericalJoint"
     customData = {
         string className = "SphericalJoint"
     }
-
     doc = """Predefined spherical joint type (Removes linear degrees of 
-    freedom, cone limit may restrict the motion in a given range.)  It allows
+    freedom, cone limit may restrict the motion in a given range.) It allows
     two limit values, which when equal create a circular, else an elliptic 
     cone limit around the limit axis."""
 
@@ -681,7 +641,6 @@ class PhysicsSphericalJoint "PhysicsSphericalJoint"
             string apiName = "axis"
         }
         allowedTokens = ["X", "Y", "Z"]
-
         displayName = "Axis"
         doc = """Cone limit axis."""
     )  
@@ -690,10 +649,9 @@ class PhysicsSphericalJoint "PhysicsSphericalJoint"
         customData = {
             string apiName = "coneAngle0Limit"
         }
-
         displayName = "Cone Angle0 Limit"
         doc = """Cone limit from the primary joint axis in the local0 frame 
-        toward the next axis. (Next axis of X is Y, and of Z is X.)  A 
+        toward the next axis. (Next axis of X is Y, and of Z is X.) A 
         negative value means not limited. Units: degrees."""
     )
 
@@ -701,10 +659,9 @@ class PhysicsSphericalJoint "PhysicsSphericalJoint"
         customData = {
             string apiName = "coneAngle1Limit"
         }
-
         displayName = "Cone Angle1 Limit"
         doc = """Cone limit from the primary joint axis in the local0 frame 
-        toward the second to next axis.  A negative value means not limited. 
+        toward the second to next axis. A negative value means not limited. 
         Units: degrees."""
     )
 }
@@ -715,7 +672,6 @@ class PhysicsDistanceJoint "PhysicsDistanceJoint"
     customData = {
         string className = "DistanceJoint"
     }
-
     doc = """Predefined distance joint type (Distance between rigid bodies
     may be limited to given minimum or maximum distance.)"""
 
@@ -726,7 +682,6 @@ class PhysicsDistanceJoint "PhysicsDistanceJoint"
         customData = {
             string apiName = "minDistance"
         }
-
         displayName = "Minimum Distance"
         doc = """Minimum distance. If attribute is negative, the joint is not 
         limited. Units: distance."""
@@ -736,7 +691,6 @@ class PhysicsDistanceJoint "PhysicsDistanceJoint"
         customData = {
             string apiName = "maxDistance"
         }
-
         displayName = "Maximum Distance"
         doc = """Maximum distance. If attribute is negative, the joint is not 
         limited. Units: distance."""
@@ -748,7 +702,6 @@ class PhysicsFixedJoint "PhysicsFixedJoint"
     customData = {
         string className = "FixedJoint"
     }
-
     doc = """Predefined fixed joint type (All degrees of freedom are 
     removed.)"""
 
@@ -762,9 +715,8 @@ class "PhysicsLimitAPI"
     customData = {
         string className = "LimitAPI"
         token apiSchemaType = "multipleApply"
-        token propertyNamespacePrefix  = "limit"
+        token propertyNamespacePrefix = "limit"
     }
-
     doc = """The PhysicsLimitAPI can be applied to a PhysicsJoint and will
     restrict the movement along an axis. PhysicsLimitAPI is a multipleApply 
     schema: The PhysicsJoint can be restricted along "transX", "transY", 
@@ -774,13 +726,13 @@ class "PhysicsLimitAPI"
     the high limit, motion along this axis is considered locked."""
 
     inherits = </APISchemaBase>
+
 )
 {
     float physics:low = -inf (
         customData = {
             string apiName = "low"
         }
-
         displayName = "Low Limit"
         doc = """Lower limit. Units: degrees or distance depending on trans or
         rot axis applied to. -inf means not limited in negative direction."""
@@ -790,9 +742,8 @@ class "PhysicsLimitAPI"
         customData = {
             string apiName = "high"
         }
-
         displayName = "High Limit"
-        doc = """Upper limit.  Units: degrees or distance depending on trans or 
+        doc = """Upper limit. Units: degrees or distance depending on trans or 
         rot axis applied to. inf means not limited in positive direction."""
     )
 }
@@ -802,11 +753,10 @@ class "PhysicsDriveAPI"
     customData = {
         string className = "DriveAPI"
         token apiSchemaType = "multipleApply"
-        token propertyNamespacePrefix  = "drive"
+        token propertyNamespacePrefix = "drive"
     }
-
     doc = """The PhysicsDriveAPI when applied to any joint primitive will drive
-    the joint towards a given target.  The PhysicsDriveAPI is a multipleApply 
+    the joint towards a given target. The PhysicsDriveAPI is a multipleApply 
     schema: drive can be set per axis "transX", "transY", "transZ", "rotX", 
     "rotY", "rotZ" or its "linear" for prismatic joint or "angular" for revolute 
     joints. Setting these as a multipleApply schema TfToken name will 
@@ -822,9 +772,7 @@ class "PhysicsDriveAPI"
         customData = {
             string apiName = "type"
         }
-        
         allowedTokens = ["force", "acceleration"]
-
         displayName = "Type"
         doc = """Drive spring is for the acceleration at the joint (rather 
         than the force)."""
@@ -834,19 +782,18 @@ class "PhysicsDriveAPI"
         customData = {
             string apiName = "maxForce"
         }
-
         displayName = "Max Force"
         doc = """Maximum force that can be applied to drive. Units: 
-                if linear drive:  mass*DIST_UNITS/time/time
-                if angular drive: mass*DIST_UNITS*DIST_UNITS/time/time
-                inf means not limited.  Must be non-negative."""
+                if linear drive: mass*DIST_UNITS/second/second
+                if angular drive: mass*DIST_UNITS*DIST_UNITS/second/second
+                inf means not limited. Must be non-negative.
+        """
     )
 
     float physics:targetPosition = 0.0 (
         customData = {
             string apiName = "targetPosition"
         }
-
         displayName = "Target Position"
         doc = """Target value for position. Units: 
         if linear drive: distance
@@ -857,29 +804,28 @@ class "PhysicsDriveAPI"
         customData = {
             string apiName = "targetVelocity"
         }
-
         displayName = "Target Velocity"
         doc = """Target value for velocity. Units: 
-        if linear drive:  distance/time
-        if angular drive: degrees/time."""
+        if linear drive: distance/second
+        if angular drive: degrees/second."""
     )
 
     float physics:damping = 0.0 (
         customData = {
             string apiName = "damping"
         }
-
-        displayName = "Damping"
-        doc = """Damping of the drive. Unitless."""
+        doc = """Damping of the drive. Units: 
+		if linear drive: mass/second
+		If angular drive: mass*DIST_UNITS*DIST_UNITS/second/second/degrees."""
     )
 
     float physics:stiffness = 0.0 (
         customData = {
             string apiName = "stiffness"
         }
-
-        displayName = "Stiffness"
-        doc = """Stiffness of the drive. Unitless."""
+        doc = """Stiffness of the drive. Units:
+		if linear drive: mass/second/second
+		if angular drive: mass*DIST_UNITS*DIST_UNITS/degree/second/second."""
     )
 }
 
@@ -888,7 +834,6 @@ class "PhysicsArticulationRootAPI"
     customData = {
         string className = "ArticulationRootAPI"
     }
-
     doc = """PhysicsArticulationRootAPI can be applied to a scene graph node, 
     and marks the subtree rooted here for inclusion in one or more reduced 
     coordinate articulations. For floating articulations, this should be on

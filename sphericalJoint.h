@@ -53,7 +53,7 @@ class SdfAssetPath;
 /// \class UsdPhysicsSphericalJoint
 ///
 /// Predefined spherical joint type (Removes linear degrees of 
-/// freedom, cone limit may restrict the motion in a given range.)  It allows
+/// freedom, cone limit may restrict the motion in a given range.) It allows
 /// two limit values, which when equal create a circular, else an elliptic 
 /// cone limit around the limit axis.
 ///
@@ -67,8 +67,8 @@ class UsdPhysicsSphericalJoint : public UsdPhysicsJoint
 public:
     /// Compile time constant representing what kind of schema this class is.
     ///
-    /// \sa UsdSchemaType
-    static const UsdSchemaType schemaType = UsdSchemaType::ConcreteTyped;
+    /// \sa UsdSchemaKind
+    static const UsdSchemaKind schemaKind = UsdSchemaKind::ConcreteTyped;
 
     /// Construct a UsdPhysicsSphericalJoint on UsdPrim \p prim .
     /// Equivalent to UsdPhysicsSphericalJoint::Get(prim.GetStage(), prim.GetPath())
@@ -138,11 +138,11 @@ public:
     Define(const UsdStagePtr &stage, const SdfPath &path);
 
 protected:
-    /// Returns the type of schema this class belongs to.
+    /// Returns the kind of schema this class belongs to.
     ///
-    /// \sa UsdSchemaType
+    /// \sa UsdSchemaKind
     USDPHYSICS_API
-    UsdSchemaType _GetSchemaType() const override;
+    UsdSchemaKind _GetSchemaKind() const override;
 
 private:
     // needs to invoke _GetStaticTfType.
@@ -185,7 +185,7 @@ public:
     // CONEANGLE0LIMIT 
     // --------------------------------------------------------------------- //
     /// Cone limit from the primary joint axis in the local0 frame 
-    /// toward the next axis. (Next axis of X is Y, and of Z is X.)  A 
+    /// toward the next axis. (Next axis of X is Y, and of Z is X.) A 
     /// negative value means not limited. Units: degrees.
     ///
     /// | ||
@@ -209,7 +209,7 @@ public:
     // CONEANGLE1LIMIT 
     // --------------------------------------------------------------------- //
     /// Cone limit from the primary joint axis in the local0 frame 
-    /// toward the second to next axis.  A negative value means not limited. 
+    /// toward the second to next axis. A negative value means not limited. 
     /// Units: degrees.
     ///
     /// | ||

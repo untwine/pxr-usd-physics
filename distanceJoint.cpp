@@ -75,8 +75,9 @@ UsdPhysicsDistanceJoint::Define(
 }
 
 /* virtual */
-UsdSchemaType UsdPhysicsDistanceJoint::_GetSchemaType() const {
-    return UsdPhysicsDistanceJoint::schemaType;
+UsdSchemaKind UsdPhysicsDistanceJoint::_GetSchemaKind() const
+{
+    return UsdPhysicsDistanceJoint::schemaKind;
 }
 
 /* static */

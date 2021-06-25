@@ -75,8 +75,9 @@ UsdPhysicsScene::Define(
 }
 
 /* virtual */
-UsdSchemaType UsdPhysicsScene::_GetSchemaType() const {
-    return UsdPhysicsScene::schemaType;
+UsdSchemaKind UsdPhysicsScene::_GetSchemaKind() const
+{
+    return UsdPhysicsScene::schemaKind;
 }
 
 /* static */

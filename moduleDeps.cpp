@@ -1,9 +1,3 @@
-/*
-====
-Copyright (c) 2018, NVIDIA CORPORATION
-======
-*/
-
 //
 // Copyright 2016 Pixar
 //
@@ -41,11 +35,15 @@ PXR_NAMESPACE_OPEN_SCOPE
 TF_REGISTRY_FUNCTION(TfScriptModuleLoader) {
     // List of direct dependencies for this library.
     const std::vector<TfToken> reqs = {
+        TfToken("js"),
+        TfToken("plug"),
         TfToken("sdf"),
         TfToken("tf"),
+        TfToken("trace"),
         TfToken("usd"),
         TfToken("usdGeom"),
-        TfToken("vt")
+        TfToken("vt"),
+        TfToken("work")
     };
     TfScriptModuleLoader::GetInstance().
         RegisterLibrary(TfToken("usdPhysics"), TfToken("pxr.UsdPhysics"), reqs);

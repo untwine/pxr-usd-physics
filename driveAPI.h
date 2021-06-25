@@ -53,7 +53,7 @@ class SdfAssetPath;
 /// \class UsdPhysicsDriveAPI
 ///
 /// The PhysicsDriveAPI when applied to any joint primitive will drive
-/// the joint towards a given target.  The PhysicsDriveAPI is a multipleApply 
+/// the joint towards a given target. The PhysicsDriveAPI is a multipleApply 
 /// schema: drive can be set per axis "transX", "transY", "transZ", "rotX", 
 /// "rotY", "rotZ" or its "linear" for prismatic joint or "angular" for revolute 
 /// joints. Setting these as a multipleApply schema TfToken name will 
@@ -72,8 +72,8 @@ class UsdPhysicsDriveAPI : public UsdAPISchemaBase
 public:
     /// Compile time constant representing what kind of schema this class is.
     ///
-    /// \sa UsdSchemaType
-    static const UsdSchemaType schemaType = UsdSchemaType::MultipleApplyAPI;
+    /// \sa UsdSchemaKind
+    static const UsdSchemaKind schemaKind = UsdSchemaKind::MultipleApplyAPI;
 
     /// Construct a UsdPhysicsDriveAPI on UsdPrim \p prim with
     /// name \p name . Equivalent to
@@ -154,6 +154,27 @@ public:
     static bool
     IsPhysicsDriveAPIPath(const SdfPath &path, TfToken *name);
 
+    /// Returns true if this <b>multiple-apply</b> API schema can be applied,
+    /// with the given instance name, \p name, to the given \p prim. If this 
+    /// schema can not be a applied the prim, this returns false and, if 
+    /// provided, populates \p whyNot with the reason it can not be applied.
+    /// 
+    /// Note that if CanApply returns false, that does not necessarily imply
+    /// that calling Apply will fail. Callers are expected to call CanApply
+    /// before calling Apply if they want to ensure that it is valid to 
+    /// apply a schema.
+    /// 
+    /// \sa UsdPrim::GetAppliedSchemas()
+    /// \sa UsdPrim::HasAPI()
+    /// \sa UsdPrim::CanApplyAPI()
+    /// \sa UsdPrim::ApplyAPI()
+    /// \sa UsdPrim::RemoveAPI()
+    ///
+    USDPHYSICS_API
+    static bool 
+    CanApply(const UsdPrim &prim, const TfToken &name, 
+             std::string *whyNot=nullptr);
+
     /// Applies this <b>multiple-apply</b> API schema to the given \p prim 
     /// along with the given instance name, \p name. 
     /// 
@@ -169,6 +190,7 @@ public:
     /// 
     /// \sa UsdPrim::GetAppliedSchemas()
     /// \sa UsdPrim::HasAPI()
+    /// \sa UsdPrim::CanApplyAPI()
     /// \sa UsdPrim::ApplyAPI()
     /// \sa UsdPrim::RemoveAPI()
     ///
@@ -177,11 +199,11 @@ public:
     Apply(const UsdPrim &prim, const TfToken &name);
 
 protected:
-    /// Returns the type of schema this class belongs to.
+    /// Returns the kind of schema this class belongs to.
     ///
-    /// \sa UsdSchemaType
+    /// \sa UsdSchemaKind
     USDPHYSICS_API
-    UsdSchemaType _GetSchemaType() const override;
+    UsdSchemaKind _GetSchemaKind() const override;
 
 private:
     // needs to invoke _GetStaticTfType.
@@ -225,9 +247,10 @@ public:
     // MAXFORCE 
     // --------------------------------------------------------------------- //
     /// Maximum force that can be applied to drive. Units: 
-    /// if linear drive:  mass*DIST_UNITS/time/time
-    /// if angular drive: mass*DIST_UNITS*DIST_UNITS/time/time
-    /// inf means not limited.  Must be non-negative.
+    /// if linear drive: mass*DIST_UNITS/second/second
+    /// if angular drive: mass*DIST_UNITS*DIST_UNITS/second/second
+    /// inf means not limited. Must be non-negative.
+    /// 
     ///
     /// | ||
     /// | -- | -- |
@@ -274,8 +297,8 @@ public:
     // TARGETVELOCITY 
     // --------------------------------------------------------------------- //
     /// Target value for velocity. Units: 
-    /// if linear drive:  distance/time
-    /// if angular drive: degrees/time.
+    /// if linear drive: distance/second
+    /// if angular drive: degrees/second.
     ///
     /// | ||
     /// | -- | -- |
@@ -297,7 +320,9 @@ public:
     // --------------------------------------------------------------------- //
     // DAMPING 
     // --------------------------------------------------------------------- //
-    /// Damping of the drive. Unitless.
+    /// Damping of the drive. Units: 
+    /// if linear drive: mass/second
+    /// If angular drive: mass*DIST_UNITS*DIST_UNITS/second/second/degrees.
     ///
     /// | ||
     /// | -- | -- |
@@ -319,7 +344,9 @@ public:
     // --------------------------------------------------------------------- //
     // STIFFNESS 
     // --------------------------------------------------------------------- //
-    /// Stiffness of the drive. Unitless.
+    /// Stiffness of the drive. Units:
+    /// if linear drive: mass/second/second
+    /// if angular drive: mass*DIST_UNITS*DIST_UNITS/degree/second/second.
     ///
     /// | ||
     /// | -- | -- |

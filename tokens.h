@@ -64,7 +64,7 @@ struct UsdPhysicsTokensType {
     USDPHYSICS_API UsdPhysicsTokensType();
     /// \brief "acceleration"
     /// 
-    /// Possible value for UsdPhysicsDriveAPI::GetPhysicsTypeAttr()
+    /// Possible value for UsdPhysicsDriveAPI::GetTypeAttr()
     const TfToken acceleration;
     /// \brief "angular"
     /// 
@@ -72,11 +72,11 @@ struct UsdPhysicsTokensType {
     const TfToken angular;
     /// \brief "boundingCube"
     /// 
-    /// Possible value for UsdPhysicsMeshCollisionAPI::GetPhysicsApproximationAttr()
+    /// Possible value for UsdPhysicsMeshCollisionAPI::GetApproximationAttr()
     const TfToken boundingCube;
     /// \brief "boundingSphere"
     /// 
-    /// Possible value for UsdPhysicsMeshCollisionAPI::GetPhysicsApproximationAttr()
+    /// Possible value for UsdPhysicsMeshCollisionAPI::GetApproximationAttr()
     const TfToken boundingSphere;
     /// \brief "colliders"
     /// 
@@ -84,11 +84,11 @@ struct UsdPhysicsTokensType {
     const TfToken colliders;
     /// \brief "convexDecomposition"
     /// 
-    /// Possible value for UsdPhysicsMeshCollisionAPI::GetPhysicsApproximationAttr()
+    /// Possible value for UsdPhysicsMeshCollisionAPI::GetApproximationAttr()
     const TfToken convexDecomposition;
     /// \brief "convexHull"
     /// 
-    /// Possible value for UsdPhysicsMeshCollisionAPI::GetPhysicsApproximationAttr()
+    /// Possible value for UsdPhysicsMeshCollisionAPI::GetApproximationAttr()
     const TfToken convexHull;
     /// \brief "distance"
     /// 
@@ -100,8 +100,12 @@ struct UsdPhysicsTokensType {
     const TfToken drive;
     /// \brief "force"
     /// 
-    /// Possible value for UsdPhysicsDriveAPI::GetPhysicsTypeAttr(), Default value for UsdPhysicsDriveAPI::GetPhysicsTypeAttr()
+    /// Possible value for UsdPhysicsDriveAPI::GetTypeAttr(), Default value for UsdPhysicsDriveAPI::GetTypeAttr()
     const TfToken force;
+    /// \brief "kilogramsPerUnit"
+    /// 
+    /// Stage-level metadata that encodes a scene's linear unit of measure as kilograms per encoded unit.
+    const TfToken kilogramsPerUnit;
     /// \brief "limit"
     /// 
     /// Property namespace prefix for the UsdPhysicsLimitAPI schema.
@@ -112,11 +116,11 @@ struct UsdPhysicsTokensType {
     const TfToken linear;
     /// \brief "meshSimplification"
     /// 
-    /// Possible value for UsdPhysicsMeshCollisionAPI::GetPhysicsApproximationAttr()
+    /// Possible value for UsdPhysicsMeshCollisionAPI::GetApproximationAttr()
     const TfToken meshSimplification;
     /// \brief "none"
     /// 
-    /// Possible value for UsdPhysicsMeshCollisionAPI::GetPhysicsApproximationAttr(), Default value for UsdPhysicsMeshCollisionAPI::GetPhysicsApproximationAttr()
+    /// Possible value for UsdPhysicsMeshCollisionAPI::GetApproximationAttr(), Default value for UsdPhysicsMeshCollisionAPI::GetApproximationAttr()
     const TfToken none;
     /// \brief "physics:angularVelocity"
     /// 
@@ -324,15 +328,15 @@ struct UsdPhysicsTokensType {
     const TfToken transZ;
     /// \brief "X"
     /// 
-    /// Possible value for UsdPhysicsSphericalJoint::GetPhysicsAxisAttr(), Default value for UsdPhysicsSphericalJoint::GetPhysicsAxisAttr(), Possible value for UsdPhysicsPrismaticJoint::GetPhysicsAxisAttr(), Default value for UsdPhysicsPrismaticJoint::GetPhysicsAxisAttr(), Possible value for UsdPhysicsRevoluteJoint::GetPhysicsAxisAttr(), Default value for UsdPhysicsRevoluteJoint::GetPhysicsAxisAttr()
+    /// Possible value for UsdPhysicsSphericalJoint::GetAxisAttr(), Default value for UsdPhysicsSphericalJoint::GetAxisAttr(), Possible value for UsdPhysicsPrismaticJoint::GetAxisAttr(), Default value for UsdPhysicsPrismaticJoint::GetAxisAttr(), Possible value for UsdPhysicsRevoluteJoint::GetAxisAttr(), Default value for UsdPhysicsRevoluteJoint::GetAxisAttr()
     const TfToken x;
     /// \brief "Y"
     /// 
-    /// Possible value for UsdPhysicsSphericalJoint::GetPhysicsAxisAttr(), Possible value for UsdPhysicsPrismaticJoint::GetPhysicsAxisAttr(), Possible value for UsdPhysicsRevoluteJoint::GetPhysicsAxisAttr()
+    /// Possible value for UsdPhysicsSphericalJoint::GetAxisAttr(), Possible value for UsdPhysicsPrismaticJoint::GetAxisAttr(), Possible value for UsdPhysicsRevoluteJoint::GetAxisAttr()
     const TfToken y;
     /// \brief "Z"
     /// 
-    /// Possible value for UsdPhysicsSphericalJoint::GetPhysicsAxisAttr(), Possible value for UsdPhysicsPrismaticJoint::GetPhysicsAxisAttr(), Possible value for UsdPhysicsRevoluteJoint::GetPhysicsAxisAttr()
+    /// Possible value for UsdPhysicsSphericalJoint::GetAxisAttr(), Possible value for UsdPhysicsPrismaticJoint::GetAxisAttr(), Possible value for UsdPhysicsRevoluteJoint::GetAxisAttr()
     const TfToken z;
     /// A vector of all of the tokens listed above.
     const std::vector<TfToken> allTokens;

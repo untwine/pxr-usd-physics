@@ -75,8 +75,9 @@ UsdPhysicsFixedJoint::Define(
 }
 
 /* virtual */
-UsdSchemaType UsdPhysicsFixedJoint::_GetSchemaType() const {
-    return UsdPhysicsFixedJoint::schemaType;
+UsdSchemaKind UsdPhysicsFixedJoint::_GetSchemaKind() const
+{
+    return UsdPhysicsFixedJoint::schemaKind;
 }
 
 /* static */

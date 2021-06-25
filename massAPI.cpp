@@ -62,8 +62,17 @@ UsdPhysicsMassAPI::Get(const UsdStagePtr &stage, const SdfPath &path)
 
 
 /* virtual */
-UsdSchemaType UsdPhysicsMassAPI::_GetSchemaType() const {
-    return UsdPhysicsMassAPI::schemaType;
+UsdSchemaKind UsdPhysicsMassAPI::_GetSchemaKind() const
+{
+    return UsdPhysicsMassAPI::schemaKind;
+}
+
+/* static */
+bool
+UsdPhysicsMassAPI::CanApply(
+    const UsdPrim &prim, std::string *whyNot)
+{
+    return prim.CanApplyAPI<UsdPhysicsMassAPI>(whyNot);
 }
 
 /* static */

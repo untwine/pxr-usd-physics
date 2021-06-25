@@ -75,8 +75,9 @@ UsdPhysicsCollisionGroup::Define(
 }
 
 /* virtual */
-UsdSchemaType UsdPhysicsCollisionGroup::_GetSchemaType() const {
-    return UsdPhysicsCollisionGroup::schemaType;
+UsdSchemaKind UsdPhysicsCollisionGroup::_GetSchemaKind() const
+{
+    return UsdPhysicsCollisionGroup::schemaKind;
 }
 
 /* static */

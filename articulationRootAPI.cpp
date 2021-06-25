@@ -62,8 +62,17 @@ UsdPhysicsArticulationRootAPI::Get(const UsdStagePtr &stage, const SdfPath &path
 
 
 /* virtual */
-UsdSchemaType UsdPhysicsArticulationRootAPI::_GetSchemaType() const {
-    return UsdPhysicsArticulationRootAPI::schemaType;
+UsdSchemaKind UsdPhysicsArticulationRootAPI::_GetSchemaKind() const
+{
+    return UsdPhysicsArticulationRootAPI::schemaKind;
+}
+
+/* static */
+bool
+UsdPhysicsArticulationRootAPI::CanApply(
+    const UsdPrim &prim, std::string *whyNot)
+{
+    return prim.CanApplyAPI<UsdPhysicsArticulationRootAPI>(whyNot);
 }
 
 /* static */

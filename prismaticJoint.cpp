@@ -75,8 +75,9 @@ UsdPhysicsPrismaticJoint::Define(
 }
 
 /* virtual */
-UsdSchemaType UsdPhysicsPrismaticJoint::_GetSchemaType() const {
-    return UsdPhysicsPrismaticJoint::schemaType;
+UsdSchemaKind UsdPhysicsPrismaticJoint::_GetSchemaKind() const
+{
+    return UsdPhysicsPrismaticJoint::schemaKind;
 }
 
 /* static */

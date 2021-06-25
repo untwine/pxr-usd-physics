@@ -62,8 +62,17 @@ UsdPhysicsFilteredPairsAPI::Get(const UsdStagePtr &stage, const SdfPath &path)
 
 
 /* virtual */
-UsdSchemaType UsdPhysicsFilteredPairsAPI::_GetSchemaType() const {
-    return UsdPhysicsFilteredPairsAPI::schemaType;
+UsdSchemaKind UsdPhysicsFilteredPairsAPI::_GetSchemaKind() const
+{
+    return UsdPhysicsFilteredPairsAPI::schemaKind;
+}
+
+/* static */
+bool
+UsdPhysicsFilteredPairsAPI::CanApply(
+    const UsdPrim &prim, std::string *whyNot)
+{
+    return prim.CanApplyAPI<UsdPhysicsFilteredPairsAPI>(whyNot);
 }
 
 /* static */

@@ -62,8 +62,17 @@ UsdPhysicsRigidBodyAPI::Get(const UsdStagePtr &stage, const SdfPath &path)
 
 
 /* virtual */
-UsdSchemaType UsdPhysicsRigidBodyAPI::_GetSchemaType() const {
-    return UsdPhysicsRigidBodyAPI::schemaType;
+UsdSchemaKind UsdPhysicsRigidBodyAPI::_GetSchemaKind() const
+{
+    return UsdPhysicsRigidBodyAPI::schemaKind;
+}
+
+/* static */
+bool
+UsdPhysicsRigidBodyAPI::CanApply(
+    const UsdPrim &prim, std::string *whyNot)
+{
+    return prim.CanApplyAPI<UsdPhysicsRigidBodyAPI>(whyNot);
 }
 
 /* static */

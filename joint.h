@@ -64,8 +64,8 @@ class UsdPhysicsJoint : public UsdGeomImageable
 public:
     /// Compile time constant representing what kind of schema this class is.
     ///
-    /// \sa UsdSchemaType
-    static const UsdSchemaType schemaType = UsdSchemaType::ConcreteTyped;
+    /// \sa UsdSchemaKind
+    static const UsdSchemaKind schemaKind = UsdSchemaKind::ConcreteTyped;
 
     /// Construct a UsdPhysicsJoint on UsdPrim \p prim .
     /// Equivalent to UsdPhysicsJoint::Get(prim.GetStage(), prim.GetPath())
@@ -135,11 +135,11 @@ public:
     Define(const UsdStagePtr &stage, const SdfPath &path);
 
 protected:
-    /// Returns the type of schema this class belongs to.
+    /// Returns the kind of schema this class belongs to.
     ///
-    /// \sa UsdSchemaType
+    /// \sa UsdSchemaKind
     USDPHYSICS_API
-    UsdSchemaType _GetSchemaType() const override;
+    UsdSchemaKind _GetSchemaKind() const override;
 
 private:
     // needs to invoke _GetStaticTfType.
@@ -313,8 +313,8 @@ public:
     // BREAKFORCE 
     // --------------------------------------------------------------------- //
     /// Joint break force. If set, joint is to break when this force
-    /// limit is reached. (Used for linear dofs.) 
-    /// Units: mass * distance / time / time
+    /// limit is reached. (Used for linear DOFs.) 
+    /// Units: mass * distance / second / second
     ///
     /// | ||
     /// | -- | -- |
@@ -337,8 +337,8 @@ public:
     // BREAKTORQUE 
     // --------------------------------------------------------------------- //
     /// Joint break torque. If set, joint is to break when this torque
-    /// limit is reached. (Used for angular dofs.) 
-    /// Units: mass * distance * distance / time / time
+    /// limit is reached. (Used for angular DOFs.) 
+    /// Units: mass * distance * distance / second / second
     ///
     /// | ||
     /// | -- | -- |

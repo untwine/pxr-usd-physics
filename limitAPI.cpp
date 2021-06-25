@@ -117,14 +117,40 @@ UsdPhysicsLimitAPI::IsPhysicsLimitAPIPath(
 }
 
 /* virtual */
-UsdSchemaType UsdPhysicsLimitAPI::_GetSchemaType() const {
-    return UsdPhysicsLimitAPI::schemaType;
+UsdSchemaKind UsdPhysicsLimitAPI::_GetSchemaKind() const
+{
+    return UsdPhysicsLimitAPI::schemaKind;
+}
+
+/* static */
+bool
+UsdPhysicsLimitAPI::CanApply(
+    const UsdPrim &prim, const TfToken &name, std::string *whyNot)
+{
+    return prim.CanApplyAPI<UsdPhysicsLimitAPI>(name, whyNot);
 }
 
 /* static */
 UsdPhysicsLimitAPI
 UsdPhysicsLimitAPI::Apply(const UsdPrim &prim, const TfToken &name)
 {
+    // Ensure that the instance name is valid.
+    TfTokenVector tokens = SdfPath::TokenizeIdentifierAsTokens(name);
+
+    if (tokens.empty()) {
+        TF_CODING_ERROR("Invalid PhysicsLimitAPI name '%s'.", 
+                        name.GetText());
+        return UsdPhysicsLimitAPI();
+    }
+
+    const TfToken &baseName = tokens.back();
+    if (IsSchemaPropertyBaseName(baseName)) {
+        TF_CODING_ERROR("Invalid PhysicsLimitAPI name '%s'. "
+                        "The base-name '%s' is a schema property name.", 
+                        name.GetText(), baseName.GetText());
+        return UsdPhysicsLimitAPI();
+    }
+
     if (prim.ApplyAPI<UsdPhysicsLimitAPI>(name)) {
         return UsdPhysicsLimitAPI(prim, name);
     }

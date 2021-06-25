@@ -32,6 +32,7 @@ pxr_library(usdPhysics
         massAPI
         materialAPI
         meshCollisionAPI
+        metrics
         prismaticJoint
         revoluteJoint
         rigidBodyAPI
@@ -59,6 +60,7 @@ pxr_library(usdPhysics
         wrapMassAPI.cpp
         wrapMaterialAPI.cpp
         wrapMeshCollisionAPI.cpp
+        wrapMetrics.cpp
         wrapPrismaticJoint.cpp
         wrapRevoluteJoint.cpp
         wrapRigidBodyAPI.cpp
@@ -76,5 +78,12 @@ pxr_library(usdPhysics
 
     DOXYGEN_FILES
         overview.dox        
+        examples/usdPhysicsBoxOnBox.usda
+        examples/usdPhysicsBoxOnQuad.usda
+        examples/usdPhysicsDistanceJoint.usda
+        examples/usdPhysicsGroupFiltering.usda
+        examples/usdPhysicsJoints.usda
+        examples/usdPhysicsPairFiltering.usda
+        examples/usdPhysicsSpheresWithMaterial.usda
 )
 
